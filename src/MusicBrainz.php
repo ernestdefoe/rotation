@@ -75,6 +75,7 @@ class MusicBrainz
         $status = $response->getStatusCode();
         if ($status === 503 || $status === 429) {
             $this->budget->pause('musicbrainz', 600);
+
             throw new ProviderException(ProviderException::RATE_LIMITED, "musicbrainz $status");
         }
         if ($status === 404) {

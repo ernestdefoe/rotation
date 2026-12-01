@@ -10,7 +10,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 
 /**
- * GET /api/rotation/charts?kinds=now,tracks,artists,listeners&period=week&limit=10
+ * GET /api/rotation/charts?kinds=now,tracks,artists,listeners&period=week&limit=10.
  *
  * Every board the page needs in one request: the leaderboard page asks for
  * one, a page of widgets asks once for all of them.

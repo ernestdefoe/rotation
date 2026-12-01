@@ -158,6 +158,7 @@ class LastFm implements ListeningProvider
             if ($e->kind === ProviderException::MISSING) {
                 return null;
             }
+
             throw $e;
         }
 

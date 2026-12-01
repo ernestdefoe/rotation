@@ -23,7 +23,7 @@ class RecapCommand extends AbstractCommand
 
     protected function configure(): void
     {
-        $this->setName('rotation:recap')->setDescription("Send members their week in music.");
+        $this->setName('rotation:recap')->setDescription('Send members their week in music.');
     }
 
     protected function fire(): int
