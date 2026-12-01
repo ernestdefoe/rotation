@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Notification;
+namespace ErnestDefoe\Rotation\Notification;
 
 use Flarum\Database\AbstractModel;
 use Flarum\Http\SlugManager;

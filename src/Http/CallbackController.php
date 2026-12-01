@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Http;
+namespace ErnestDefoe\Rotation\Http;
 
-use Ernestdefoe\Rotation\Accounts;
-use Ernestdefoe\Rotation\Provider\ProviderException;
-use Ernestdefoe\Rotation\Provider\Providers;
+use ErnestDefoe\Rotation\Accounts;
+use ErnestDefoe\Rotation\Provider\ProviderException;
+use ErnestDefoe\Rotation\Provider\Providers;
 use Flarum\Http\RequestUtil;
 use Flarum\Http\SlugManager;
 use Flarum\Http\UrlGenerator;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Embed;
+namespace ErnestDefoe\Rotation\Embed;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;

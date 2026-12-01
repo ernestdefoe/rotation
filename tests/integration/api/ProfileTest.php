@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Tests\integration\api;
+namespace ErnestDefoe\Rotation\Tests\integration\api;
 
-use Ernestdefoe\Rotation\Tests\integration\RotationTestCase;
+use ErnestDefoe\Rotation\Tests\integration\RotationTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 

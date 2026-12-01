@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Api;
+namespace ErnestDefoe\Rotation\Api;
 
-use Ernestdefoe\Rotation\Accounts;
+use ErnestDefoe\Rotation\Accounts;
 use Flarum\Http\RequestUtil;
 use Illuminate\Support\Arr;
 use Laminas\Diactoros\Response\EmptyResponse;

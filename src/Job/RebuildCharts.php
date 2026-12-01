@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Job;
+namespace ErnestDefoe\Rotation\Job;
 
-use Ernestdefoe\Rotation\Charts;
-use Ernestdefoe\Rotation\Rollups;
+use ErnestDefoe\Rotation\Charts;
+use ErnestDefoe\Rotation\Rollups;
 use Flarum\Queue\AbstractJob;
 
 /** Rebuild the song and artist charts for some days, after a member joins or leaves them. */

@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Api;
+namespace ErnestDefoe\Rotation\Api;
 
-use Ernestdefoe\Rotation\Embed\Bandcamp;
+use ErnestDefoe\Rotation\Embed\Bandcamp;
 use Illuminate\Database\ConnectionInterface;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;

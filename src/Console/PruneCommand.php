@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Console;
+namespace ErnestDefoe\Rotation\Console;
 
 use Carbon\CarbonImmutable;
-use Ernestdefoe\Rotation\Rollups;
+use ErnestDefoe\Rotation\Rollups;
 use Flarum\Console\AbstractCommand;
 use Illuminate\Database\ConnectionInterface;
 

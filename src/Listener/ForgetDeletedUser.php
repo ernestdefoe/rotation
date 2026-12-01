@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Listener;
+namespace ErnestDefoe\Rotation\Listener;
 
-use Ernestdefoe\Rotation\Accounts;
+use ErnestDefoe\Rotation\Accounts;
 use Flarum\User\Event\Deleting;
 
 /**

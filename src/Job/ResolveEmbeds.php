@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Job;
+namespace ErnestDefoe\Rotation\Job;
 
-use Ernestdefoe\Rotation\Embed\Bandcamp;
+use ErnestDefoe\Rotation\Embed\Bandcamp;
 use Flarum\Queue\AbstractJob;
 
 /** Look up player ids for the links in a post, off the request that saved it. */

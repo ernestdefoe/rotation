@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Tests\integration\api;
+namespace ErnestDefoe\Rotation\Tests\integration\api;
 
 use Carbon\CarbonImmutable;
-use Ernestdefoe\Rotation\Console\RecapCommand;
-use Ernestdefoe\Rotation\Tests\integration\RotationTestCase;
+use ErnestDefoe\Rotation\Console\RecapCommand;
+use ErnestDefoe\Rotation\Tests\integration\RotationTestCase;
 use PHPUnit\Framework\Attributes\Test;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\BufferedOutput;

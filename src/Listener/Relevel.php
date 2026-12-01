@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Listener;
+namespace ErnestDefoe\Rotation\Listener;
 
-use Ernestdefoe\Rotation\Levels;
-use Ernestdefoe\Rotation\Settings;
+use ErnestDefoe\Rotation\Levels;
+use ErnestDefoe\Rotation\Settings;
 use Flarum\Settings\Event\Saved;
 
 /** New level bands apply to every member at once, not at their next play. */

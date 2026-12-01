@@ -1,13 +1,13 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Api;
+namespace ErnestDefoe\Rotation\Api;
 
 use Carbon\CarbonImmutable;
-use Ernestdefoe\Rotation\Access;
-use Ernestdefoe\Rotation\Charts;
-use Ernestdefoe\Rotation\Levels;
-use Ernestdefoe\Rotation\Provider\Providers;
-use Ernestdefoe\Rotation\Settings;
+use ErnestDefoe\Rotation\Access;
+use ErnestDefoe\Rotation\Charts;
+use ErnestDefoe\Rotation\Levels;
+use ErnestDefoe\Rotation\Provider\Providers;
+use ErnestDefoe\Rotation\Settings;
 use Flarum\Http\RequestUtil;
 use Flarum\User\User;
 use Illuminate\Database\ConnectionInterface;

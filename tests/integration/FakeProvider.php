@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Tests\integration;
+namespace ErnestDefoe\Rotation\Tests\integration;
 
 use Carbon\CarbonImmutable;
-use Ernestdefoe\Rotation\Provider\Listening;
-use Ernestdefoe\Rotation\Provider\ListeningProvider;
-use Ernestdefoe\Rotation\Provider\ProviderException;
+use ErnestDefoe\Rotation\Provider\Listening;
+use ErnestDefoe\Rotation\Provider\ListeningProvider;
+use ErnestDefoe\Rotation\Provider\ProviderException;
 
 /** Last.fm, as the tests want it to answer. Never touches the network. */
 class FakeProvider implements ListeningProvider

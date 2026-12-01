@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Http;
+namespace ErnestDefoe\Rotation\Http;
 
-use Ernestdefoe\Rotation\Provider\Providers;
+use ErnestDefoe\Rotation\Provider\Providers;
 use Flarum\Http\RequestUtil;
 use Flarum\Http\SlugManager;
 use Flarum\Http\UrlGenerator;

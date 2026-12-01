@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Rotation;
+namespace ErnestDefoe\Rotation;
 
-use Ernestdefoe\Rotation\Provider\ProviderException;
-use Ernestdefoe\Rotation\Provider\Providers;
+use ErnestDefoe\Rotation\Provider\ProviderException;
+use ErnestDefoe\Rotation\Provider\Providers;
 use Illuminate\Database\ConnectionInterface;
 
 /**

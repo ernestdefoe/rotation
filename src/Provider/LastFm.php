@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Provider;
+namespace ErnestDefoe\Rotation\Provider;
 
 use Carbon\CarbonImmutable;
-use Ernestdefoe\Rotation\Budget;
-use Ernestdefoe\Rotation\Settings;
+use ErnestDefoe\Rotation\Budget;
+use ErnestDefoe\Rotation\Settings;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
 

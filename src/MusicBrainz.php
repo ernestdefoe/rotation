@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Rotation;
+namespace ErnestDefoe\Rotation;
 
-use Ernestdefoe\Rotation\Provider\ProviderException;
+use ErnestDefoe\Rotation\Provider\ProviderException;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Embed;
+namespace ErnestDefoe\Rotation\Embed;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Database\ConnectionInterface;

@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Gdpr;
+namespace ErnestDefoe\Rotation\Gdpr;
 
-use Ernestdefoe\Rotation\Accounts;
+use ErnestDefoe\Rotation\Accounts;
 use Flarum\Gdpr\Data\Type;
 use Illuminate\Database\ConnectionInterface;
 

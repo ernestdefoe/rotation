@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Console;
+namespace ErnestDefoe\Rotation\Console;
 
-use Ernestdefoe\Rotation\Poller;
+use ErnestDefoe\Rotation\Poller;
 use Flarum\Console\AbstractCommand;
 use Symfony\Component\Console\Input\InputOption;
 

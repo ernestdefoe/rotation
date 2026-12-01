@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Console;
+namespace ErnestDefoe\Rotation\Console;
 
 use Carbon\CarbonImmutable;
-use Ernestdefoe\Rotation\Notification\RecapBlueprint;
+use ErnestDefoe\Rotation\Notification\RecapBlueprint;
 use Flarum\Console\AbstractCommand;
 use Flarum\Notification\NotificationSyncer;
 use Flarum\User\User;

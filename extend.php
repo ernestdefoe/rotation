@@ -12,13 +12,13 @@
  * itself, on an allow-list.
  */
 
-use Ernestdefoe\Rotation\Api;
-use Ernestdefoe\Rotation\Console;
-use Ernestdefoe\Rotation\Gdpr\RotationData;
-use Ernestdefoe\Rotation\Http;
-use Ernestdefoe\Rotation\Listener;
-use Ernestdefoe\Rotation\Notification\RecapBlueprint;
-use Ernestdefoe\Rotation\Settings;
+use ErnestDefoe\Rotation\Api;
+use ErnestDefoe\Rotation\Console;
+use ErnestDefoe\Rotation\Gdpr\RotationData;
+use ErnestDefoe\Rotation\Http;
+use ErnestDefoe\Rotation\Listener;
+use ErnestDefoe\Rotation\Notification\RecapBlueprint;
+use ErnestDefoe\Rotation\Settings;
 use Flarum\Api\Context;
 use Flarum\Api\Resource\ForumResource;
 use Flarum\Api\Resource\UserResource;

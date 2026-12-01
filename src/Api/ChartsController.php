@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Api;
+namespace ErnestDefoe\Rotation\Api;
 
-use Ernestdefoe\Rotation\Charts;
+use ErnestDefoe\Rotation\Charts;
 use Flarum\Http\RequestUtil;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;

@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Tests\integration\api;
+namespace ErnestDefoe\Rotation\Tests\integration\api;
 
 use Carbon\CarbonImmutable;
-use Ernestdefoe\Rotation\Rollups;
-use Ernestdefoe\Rotation\Tests\integration\RotationTestCase;
+use ErnestDefoe\Rotation\Rollups;
+use ErnestDefoe\Rotation\Tests\integration\RotationTestCase;
 use PHPUnit\Framework\Attributes\Test;
 
 class ChartsTest extends RotationTestCase

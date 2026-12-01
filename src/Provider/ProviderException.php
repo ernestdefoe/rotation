@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Provider;
+namespace ErnestDefoe\Rotation\Provider;
 
 /**
  * Why a request failed, in the terms the poller acts on. The message is a

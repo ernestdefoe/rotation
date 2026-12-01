@@ -1,12 +1,12 @@
 <?php
 
-namespace Ernestdefoe\Rotation;
+namespace ErnestDefoe\Rotation;
 
 use Carbon\CarbonImmutable;
-use Ernestdefoe\Rotation\Provider\Listening;
-use Ernestdefoe\Rotation\Provider\ListeningProvider;
-use Ernestdefoe\Rotation\Provider\ProviderException;
-use Ernestdefoe\Rotation\Provider\Providers;
+use ErnestDefoe\Rotation\Provider\Listening;
+use ErnestDefoe\Rotation\Provider\ListeningProvider;
+use ErnestDefoe\Rotation\Provider\ProviderException;
+use ErnestDefoe\Rotation\Provider\Providers;
 use Illuminate\Database\ConnectionInterface;
 use Psr\Log\LoggerInterface;
 

@@ -42,12 +42,13 @@
     },
     "autoload": {
         "psr-4": {
-            "Ernestdefoe\\Rotation\\": "src/"
-        }
+            "ErnestDefoe\\Rotation\\": "src/"
+        },
+        "files": ["compat.php"]
     },
     "autoload-dev": {
         "psr-4": {
-            "Ernestdefoe\\Rotation\\Tests\\": "tests/"
+            "ErnestDefoe\\Rotation\\Tests\\": "tests/"
         }
     },
     "extra": {

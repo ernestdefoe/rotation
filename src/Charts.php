@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Rotation;
+namespace ErnestDefoe\Rotation;
 
 use Carbon\CarbonImmutable;
 use Flarum\Http\SlugManager;

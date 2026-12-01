@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Tests\integration\api;
+namespace ErnestDefoe\Rotation\Tests\integration\api;
 
 use Carbon\CarbonImmutable;
-use Ernestdefoe\Rotation\Embed\Bandcamp;
-use Ernestdefoe\Rotation\Embed\SafeFetcher;
-use Ernestdefoe\Rotation\Tests\integration\RotationTestCase;
+use ErnestDefoe\Rotation\Embed\Bandcamp;
+use ErnestDefoe\Rotation\Embed\SafeFetcher;
+use ErnestDefoe\Rotation\Tests\integration\RotationTestCase;
 use PHPUnit\Framework\Attributes\Test;
 
 class EmbedsTest extends RotationTestCase

@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Listener;
+namespace ErnestDefoe\Rotation\Listener;
 
-use Ernestdefoe\Rotation\Embed\Bandcamp;
-use Ernestdefoe\Rotation\Job\ResolveEmbeds;
-use Ernestdefoe\Rotation\Settings;
+use ErnestDefoe\Rotation\Embed\Bandcamp;
+use ErnestDefoe\Rotation\Job\ResolveEmbeds;
+use ErnestDefoe\Rotation\Settings;
 use Flarum\Post\Event\Posted;
 use Flarum\Post\Event\Revised;
 use Illuminate\Contracts\Queue\Queue;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Rotation;
+namespace ErnestDefoe\Rotation;
 
 use Flarum\Settings\SettingsRepositoryInterface;
 

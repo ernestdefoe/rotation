@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Tests\integration\api;
+namespace ErnestDefoe\Rotation\Tests\integration\api;
 
 use Carbon\CarbonImmutable;
-use Ernestdefoe\Rotation\Provider\ProviderException;
-use Ernestdefoe\Rotation\Tests\integration\FakeProvider;
-use Ernestdefoe\Rotation\Tests\integration\RotationTestCase;
+use ErnestDefoe\Rotation\Provider\ProviderException;
+use ErnestDefoe\Rotation\Tests\integration\FakeProvider;
+use ErnestDefoe\Rotation\Tests\integration\RotationTestCase;
 use PHPUnit\Framework\Attributes\Test;
 
 class PollerTest extends RotationTestCase
@@ -72,7 +72,7 @@ class PollerTest extends RotationTestCase
         $this->poll(2);
 
         $this->db()->table('rotation_tracks')->update(['duration_ms' => 600000, 'duration_source' => 'lastfm']);
-        $this->app()->getContainer()->make(\Ernestdefoe\Rotation\Rollups::class)
+        $this->app()->getContainer()->make(\ErnestDefoe\Rotation\Rollups::class)
             ->refreshUser(2, [CarbonImmutable::now('UTC')->subMinutes(30)->toDateString()]);
 
         $this->assertSame(600000, (int) $this->db()->table('rotation_profiles')->where('user_id', 2)->value('total_ms'));
@@ -118,7 +118,7 @@ class PollerTest extends RotationTestCase
         $this->connect(2, 'normal');
         FakeProvider::$fail = ProviderException::PRIVATE;
 
-        $poller = $this->app()->getContainer()->make(\Ernestdefoe\Rotation\Poller::class);
+        $poller = $this->app()->getContainer()->make(\ErnestDefoe\Rotation\Poller::class);
         $poller->run(microtime(true) + 5);
 
         $account = $this->db()->table('rotation_accounts')->where('user_id', 2)->first();
@@ -133,7 +133,7 @@ class PollerTest extends RotationTestCase
         $this->connect(2, 'normal');
         $this->connect(3, 'third');
         // Use up this window's allowance.
-        $budget = $this->app()->getContainer()->make(\Ernestdefoe\Rotation\Budget::class);
+        $budget = $this->app()->getContainer()->make(\ErnestDefoe\Rotation\Budget::class);
         for ($i = 0; $i < 10; $i++) {
             $budget->take('test', 1000);
         }

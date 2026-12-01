@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Provider;
+namespace ErnestDefoe\Rotation\Provider;
 
 use Carbon\CarbonImmutable;
 

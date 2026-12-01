@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Rotation;
+namespace ErnestDefoe\Rotation;
 
 use Carbon\CarbonImmutable;
-use Ernestdefoe\Rotation\Job\RebuildCharts;
+use ErnestDefoe\Rotation\Job\RebuildCharts;
 use Illuminate\Contracts\Queue\Queue;
 use Illuminate\Database\ConnectionInterface;
 

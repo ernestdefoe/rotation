@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Rotation\Tests\integration;
+namespace ErnestDefoe\Rotation\Tests\integration;
 
 use Carbon\CarbonImmutable;
-use Ernestdefoe\Rotation\Poller;
-use Ernestdefoe\Rotation\Provider\Providers;
+use ErnestDefoe\Rotation\Poller;
+use ErnestDefoe\Rotation\Provider\Providers;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
 use Flarum\Testing\integration\TestCase;
 use Flarum\User\User;
