@@ -61,7 +61,8 @@
             },
             "optional-dependencies": [
                 "flarum/gdpr",
-                "fof/forum-widgets-core"
+                "fof/forum-widgets-core",
+                "ernestdefoe/bespoke"
             ]
         }
     },
