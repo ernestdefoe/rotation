@@ -10,18 +10,11 @@ import type ItemList from 'flarum/common/utils/ItemList';
 import { levelName, t } from '../common/format';
 import { placed } from '../common/fofWidgets';
 import { embedPlayers } from './embeds';
-import { RecapNotification } from './notifications';
 import { registerWidgets, RotationWidget } from './widgets';
 
 declare const m: import('mithril').Static;
 
 app.initializers.add('ernestdefoe-rotation', () => {
-  // 🚨 Both pages are their own chunks: nothing in them loads on other pages.
-  app.routes['rotation.charts'] = { path: '/rotation', component: () => import('./pages/ChartsPage') };
-  app.routes['rotation.user'] = { path: '/u/:username/music', component: () => import('./pages/MusicPage') };
-
-  app.notificationComponents.rotationRecap = RecapNotification;
-
   extend('flarum/forum/components/NotificationGrid', 'notificationTypes', function (items: ItemList<any>) {
     items.add('rotationRecap', {
       name: 'rotationRecap',
@@ -91,3 +84,5 @@ function badge(level: number) {
     </span>
   );
 }
+
+export { default as extend } from './extend';
