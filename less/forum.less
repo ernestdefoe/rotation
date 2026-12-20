@@ -41,7 +41,7 @@
   align-items: flex-end;
   gap: 2px;
   height: 12px;
-  margin-right: 4px;
+  margin-inline-end: 4px;
   vertical-align: -1px;
 
   i {
@@ -89,7 +89,7 @@
 
   .icon,
   .fas {
-    margin-right: 2px;
+    margin-inline-end: 2px;
   }
 }
 
@@ -171,7 +171,7 @@
 .RotationList-rank {
   flex-shrink: 0;
   width: 22px;
-  text-align: right;
+  text-align: end;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--muted-color);
@@ -258,6 +258,10 @@
 
   &.is-live {
     box-shadow: inset 4px 0 0 var(--primary-color);
+  }
+  // Right-to-left: the live bar sits on the reading-start side.
+  &.is-live:dir(rtl) {
+    box-shadow: inset -4px 0 0 var(--primary-color);
   }
 }
 
