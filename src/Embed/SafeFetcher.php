@@ -4,6 +4,7 @@ namespace ErnestDefoe\Rotation\Embed;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
+use GuzzleHttp\Handler\StreamHandler;
 
 /**
  * The only way Rotation fetches an address that came from a post.
@@ -20,6 +21,18 @@ class SafeFetcher
 {
     private const MAX_BYTES = 262144;
 
+    /** @var callable */
+    private $handler;
+
+    /**
+     * PHP's streams, by name, and not cURL: Bandcamp answers cURL with a check
+     * for robots instead of the page.
+     */
+    public function __construct(?callable $handler = null)
+    {
+        $this->handler = $handler ?? new StreamHandler();
+    }
+
     /** @param callable(string): bool $allowHost */
     public function get(string $url, callable $allowHost, int $hops = 2): ?string
     {
@@ -27,25 +40,30 @@ class SafeFetcher
         $host = strtolower((string) ($parts['host'] ?? ''));
 
         if (($parts['scheme'] ?? '') !== 'https' || $host === '' || isset($parts['user']) || isset($parts['pass'])
-            || ! in_array($parts['port'] ?? 443, [443], true) || ! $allowHost($host)) {
+            || ! in_array($parts['port'] ?? 443, [443], true) || ! $allowHost($host) || str_ends_with($host, '.')) {
             return null;
         }
 
-        // The pin below is a curl option: without curl there is no pin, so no fetch.
-        $ip = function_exists('curl_init') ? $this->publicAddress($host) : null;
+        $ip = $this->publicAddress($host);
         if ($ip === null) {
             return null;
         }
 
         try {
-            $response = (new Client())->get($url, [
+            // To the address that was checked itself, so the name isn't looked up
+            // again. The name goes along for the site, and its certificate has to
+            // be for that name.
+            $address = 'https://'.(str_contains($ip, ':') ? "[$ip]" : $ip).($parts['path'] ?? '/').(isset($parts['query']) ? '?'.$parts['query'] : '');
+            $response = (new Client(['handler' => $this->handler]))->get($address, [
                 'timeout' => 3,
                 'connect_timeout' => 3,
                 'http_errors' => false,
                 'allow_redirects' => false,
                 'stream' => true,
-                'headers' => ['User-Agent' => 'Mozilla/5.0 (compatible; Rotation for Flarum)', 'Accept' => 'text/html'],
-                'curl' => [CURLOPT_RESOLVE => ["$host:443:".(str_contains($ip, ':') ? "[$ip]" : $ip)]],
+                // A proxy would look the name up again.
+                'proxy' => '',
+                'stream_context' => ['ssl' => ['peer_name' => $host]],
+                'headers' => ['Host' => $host, 'User-Agent' => 'Mozilla/5.0 (compatible; Rotation for Flarum)', 'Accept' => 'text/html'],
             ]);
         } catch (GuzzleException $e) {
             return null;
@@ -78,8 +96,7 @@ class SafeFetcher
         $ips = array_values(array_filter(array_map(fn ($r) => $r['ip'] ?? $r['ipv6'] ?? null, $records)));
 
         foreach ($ips as $ip) {
-            // GLOBAL_RANGE also rules out CGNAT, documentation and IPv4-mapped IPv6 addresses.
-            if (! filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_GLOBAL_RANGE | FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+            if (! self::isPublic($ip)) {
                 return null;
             }
         }
@@ -88,5 +105,27 @@ class SafeFetcher
         usort($ips, fn ($a, $b) => str_contains($a, ':') <=> str_contains($b, ':'));
 
         return $ips[0] ?? null;
+    }
+
+    private static function isPublic(string $ip): bool
+    {
+        // GLOBAL_RANGE also rules out CGNAT, documentation and IPv4-mapped IPv6 addresses.
+        if (! filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_GLOBAL_RANGE | FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+            return false;
+        }
+
+        $bytes = (string) inet_pton($ip);
+
+        if (strlen($bytes) === 4) {
+            // Multicast and above; Azure's internal service has a public-looking address.
+            return ord($bytes[0]) < 224 && $ip !== '168.63.129.16';
+        }
+
+        // Of IPv6, the public space only (2000::/3), without the parts that
+        // carry an IPv4 address inside (Teredo, 6to4) and the one for examples.
+        return (ord($bytes[0]) & 0xE0) === 0x20
+            && ! str_starts_with($bytes, "\x20\x01\x00\x00")
+            && ! str_starts_with($bytes, "\x20\x02")
+            && ! (str_starts_with($bytes, "\x3F\xFF") && ord($bytes[2]) < 0x10);
     }
 }
